@@ -532,17 +532,17 @@ export default function App() {
                 className="bg-white rounded-2xl shadow-lg shadow-indigo-900/5 border border-indigo-200 p-5 flex flex-col gap-4"
               >
                 {/* Preview Toolbar */}
-                <div className="flex items-center justify-between border-b border-slate-200 pb-3.5">
-                  <div className="flex items-center gap-2 text-sm font-bold text-slate-800">
-                    <ImageIcon className="w-4 h-4 text-indigo-600" />
-                    <span>Preview</span>
+                <div className="flex items-center justify-between gap-2 border-b border-slate-200 pb-3.5">
+                  <div className="flex items-center gap-2 text-sm font-bold text-slate-800 min-w-0 flex-1">
+                    <ImageIcon className="w-4 h-4 text-indigo-600 shrink-0" />
+                    <span className="shrink-0">Preview</span>
                     {pages.length > 0 && (
-                      <span className="text-xs font-medium text-slate-400 truncate max-w-[180px]">
+                      <span className="text-xs font-medium text-slate-400 truncate">
                         — {fileName}
                       </span>
                     )}
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 shrink-0">
                     <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-300 text-xs font-medium text-slate-700">
                       <Search className="w-3.5 h-3.5 text-slate-400" />
                       <select
