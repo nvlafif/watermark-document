@@ -1,45 +1,51 @@
 @import "tailwindcss";
 
-/* Background pola titik halus untuk area preview */
-.canvas-bg {
-  background-color: #f8fafc;
-  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
-  background-size: 20px 20px;
+@theme {
+  --text-xs: 14px;    /* sebelumnya 12px */
+  --text-sm: 16px;    /* sebelumnya 14px */
+  --text-base: 18px;  /* sebelumnya 16px */
+  --text-lg: 20px;    /* sebelumnya 18px */
+  --text-xl: 22px;    /* sebelumnya 20px */
 }
 
-/* Custom Range Slider Minimalis */
-input[type="range"].modern-slider {
+
+body {
+  background: linear-gradient(135deg, #f3f5ff 0%, #f8faff 55%, #eef2ff 100%);
+  color: #1e293b;
+}
+
+/* Custom Range Slider dengan Progress Fill */
+input[type="range"].indigo-slider {
   -webkit-appearance: none;
   appearance: none;
-  height: 5px;
-  background: #e2e8f0;
+  height: 6px;
   border-radius: 9999px;
   outline: none;
 }
 
-input[type="range"].modern-slider::-webkit-slider-thumb {
+input[type="range"].indigo-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
   width: 16px;
   height: 16px;
   border-radius: 9999px;
   background: #4f46e5;
+  border: 3px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(79, 70, 229, 0.45);
   cursor: pointer;
-  border: 2px solid #ffffff;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
   transition: transform 0.15s ease;
 }
 
-input[type="range"].modern-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.15);
+input[type="range"].indigo-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
 }
 
-input[type="range"].modern-slider::-moz-range-thumb {
+input[type="range"].indigo-slider::-moz-range-thumb {
   width: 16px;
   height: 16px;
   border-radius: 9999px;
   background: #4f46e5;
+  border: 3px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(79, 70, 229, 0.45);
   cursor: pointer;
-  border: 2px solid #ffffff;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
 }
