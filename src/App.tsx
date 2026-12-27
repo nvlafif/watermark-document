@@ -17,6 +17,8 @@ import {
   ChevronLeft,
   ChevronRight,
   Image as ImageIcon,
+  Menu,
+  X,
 } from 'lucide-react';
 import { drawWatermarkedCanvas, type WatermarkOptions } from './utils/drawWatermark';
 import { pdfToImages, canvasesToPdfBlob } from './utils/pdfHelper';
@@ -40,6 +42,8 @@ export default function App() {
   const [zoom, setZoom] = useState<number>(100);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
   const [isAtTop, setIsAtTop] = useState<boolean>(true);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
+
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const previewContainerRef = useRef<HTMLDivElement | null>(null);
@@ -226,6 +230,69 @@ export default function App() {
               );
             })}
           </nav>
+          {/* Mobile Hamburger Button */}
+          <button
+            type="button"
+            onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+            aria-label="Toggle menu"
+            className={`md:hidden p-2 rounded-lg transition-colors cursor-pointer ${
+              isAtTop
+                ? 'text-white hover:bg-white/10'
+                : 'text-slate-700 hover:bg-slate-100'
+            }`}
+          >
+            <div className={`transition-transform duration-300 ease-in-out ${isMobileMenuOpen ? 'rotate-90' : 'rotate-0'}`}>
+              {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </div>
+          </button>
+        </div>
+        {/* Mobile Dropdown Menu */}
+        <div
+          className={`md:hidden grid transition-all duration-300 ease-in-out ${
+            isMobileMenuOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+          }`}
+        >
+          <div className="overflow-hidden">
+            <div
+              className={`border-t transition-colors duration-300 ${
+                isAtTop
+                  ? 'bg-[#1e2245] border-indigo-900/60'
+                  : 'bg-white border-indigo-200'
+              }`}
+            >
+              <nav className="max-w-7xl mx-auto px-4 py-3 flex flex-col gap-1">
+                {(
+                  [
+                    { id: 'beranda', label: 'Beranda' },
+                    { id: 'tentang', label: 'Tentang' },
+                    { id: 'bantuan', label: 'Bantuan' },
+                  ] as const
+                ).map(({ id, label }) => {
+                  const active = activeTab === id;
+                  return (
+                    <button
+                      key={id}
+                      onClick={() => {
+                        setActiveTab(id);
+                        setIsMobileMenuOpen(false);
+                      }}
+                      className={`w-full text-left px-4 py-2.5 rounded-lg text-sm font-bold transition-colors cursor-pointer ${
+                        isAtTop
+                          ? active
+                            ? 'bg-white/10 text-white'
+                            : 'text-indigo-200 hover:bg-white/5 hover:text-white'
+                          : active
+                          ? 'bg-indigo-50 text-indigo-600'
+                          : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
+              </nav>
+            </div>
+          </div>
         </div>
       </header>
 
