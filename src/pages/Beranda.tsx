@@ -16,6 +16,8 @@ import {
   Loader2,
   ChevronLeft,
   ChevronRight,
+  ChevronUp,
+  ChevronDown,
   Image as ImageIcon,
 } from 'lucide-react';
 import { drawWatermarkedCanvas, type WatermarkOptions } from '../utils/drawWatermark';
@@ -27,6 +29,56 @@ const getSliderBg = (value: number, min: number, max: number) => {
   const pct = ((value - min) / (max - min)) * 100;
   return `linear-gradient(to right, #4f46e5 0%, #4f46e5 ${pct}%, #e2e8f0 ${pct}%, #e2e8f0 100%)`;
 };
+
+interface NumberInputProps {
+  value: number;
+  min: number;
+  max: number;
+  step?: number;
+  onChange: (val: number) => void;
+}
+
+function NumberInput({ value, min, max, step = 1, onChange }: NumberInputProps) {
+  const clamp = (n: number) => Math.min(max, Math.max(min, n));
+
+  return (
+    <div className="inline-flex items-center bg-slate-50 border border-slate-300 rounded-md overflow-hidden focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/15 transition">
+      {/* Panah di Sebelah Kiri */}
+      <div className="flex flex-col border-r border-slate-200 bg-slate-100/70">
+        <button
+          type="button"
+          onClick={() => onChange(clamp(value + step))}
+          className="px-1 py-0.5 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer leading-none"
+          aria-label="Tambah"
+        >
+          <ChevronUp className="w-2.5 h-2.5" />
+        </button>
+        <button
+          type="button"
+          onClick={() => onChange(clamp(value - step))}
+          className="px-1 py-0.5 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer leading-none border-t border-slate-200"
+          aria-label="Kurang"
+        >
+          <ChevronDown className="w-2.5 h-2.5" />
+        </button>
+      </div>
+
+      {/* Angka di Sebelah Kanan (Bold) */}
+      <input
+        type="number"
+        min={min}
+        max={max}
+        step={step}
+        value={value}
+        onChange={(e) => {
+          const val = Number(e.target.value);
+          if (!Number.isNaN(val)) onChange(clamp(val));
+        }}
+        className="w-12 text-center font-bold text-slate-800 bg-transparent px-1.5 py-0.5 focus:outline-none"
+      />
+    </div>
+  );
+}
 
 export default function Beranda() {
   const [pages, setPages] = useState<HTMLImageElement[]>([]);
@@ -247,8 +299,16 @@ export default function Beranda() {
             {/* Ukuran Font */}
             <div>
               <div className="flex justify-between items-center text-xs mb-2">
-                <span className="font-medium text-slate-600">Ukuran Font</span>
-                <span className="font-bold text-slate-800">{options.fontSize} px</span>
+                <span className="text-[16px] font-medium text-slate-600">Ukuran Font</span>
+                <div className="flex items-center gap-1.5">
+                  <NumberInput
+                    value={options.fontSize}
+                    min={14}
+                    max={120}
+                    onChange={(val) => setOptions({ ...options, fontSize: val })}
+                  />
+                  <span className="font-bold text-slate-800">px</span>
+                </div>
               </div>
               <input
                 type="range"
@@ -264,8 +324,16 @@ export default function Beranda() {
             {/* Kemiringan */}
             <div>
               <div className="flex justify-between items-center text-xs mb-2">
-                <span className="font-medium text-slate-600">Kemiringan</span>
-                <span className="font-bold text-slate-800">{options.angle}°</span>
+                <span className="text-[16px] font-medium text-slate-600">Kemiringan</span>
+                <div className="flex items-center gap-1.5">
+                  <NumberInput
+                    value={options.angle}
+                    min={-90}
+                    max={90}
+                    onChange={(val) => setOptions({ ...options, angle: val })}
+                  />
+                  <span className="font-bold text-slate-800">°</span>
+                </div>
               </div>
               <input
                 type="range"
@@ -281,10 +349,17 @@ export default function Beranda() {
             {/* Transparansi */}
             <div>
               <div className="flex justify-between items-center text-xs mb-2">
-                <span className="font-medium text-slate-600">Transparansi</span>
-                <span className="font-bold text-slate-800">
-                  {Math.round(options.opacity * 100)}%
-                </span>
+                <span className="text-[16px] font-medium text-slate-600">Transparansi</span>
+                <div className="flex items-center gap-1.5">
+                  <NumberInput
+                    value={Math.round(options.opacity * 100)}
+                    min={10}
+                    max={100}
+                    step={5}
+                    onChange={(val) => setOptions({ ...options, opacity: val / 100 })}
+                  />
+                  <span className="font-bold text-slate-800">%</span>
+                </div>
               </div>
               <input
                 type="range"
@@ -302,27 +377,45 @@ export default function Beranda() {
           {/* Warna & Jarak */}
           <div className="grid grid-cols-2 gap-4 pt-1">
             <div>
-              <label className="flex items-center gap-1.5 text-xs font-semibold text-slate-800 mb-2">
+              <label className="flex items-center gap-1.5 text-[16px] font-medium text-slate-600 mb-2">
                 <Palette className="w-3.5 h-3.5 text-indigo-600" />
-                Warna &amp; Jarak
+                Warna
               </label>
-              <label className="flex items-center gap-2.5 h-10 px-3 rounded-xl border border-slate-300 bg-white cursor-pointer hover:border-indigo-400 transition">
+              <div className="flex items-center gap-2.5 h-10 px-3 rounded-xl border border-slate-300 bg-white focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/15 transition">
                 <input
                   type="color"
-                  value={options.color}
-                  onChange={(e) => setOptions({ ...options, color: e.target.value })}
-                  className="w-5 h-5 rounded border-0 p-0 bg-transparent cursor-pointer"
+                  value={/^#[0-9A-Fa-f]{6}$/.test(options.color) ? options.color : '#EF4444'}
+                  onChange={(e) => setOptions({ ...options, color: e.target.value.toUpperCase() })}
+                  className="w-5 h-5 rounded border-0 p-0 bg-transparent cursor-pointer shrink-0"
                 />
-                <span className="text-xs font-mono font-semibold text-slate-700 uppercase">
-                  {options.color}
-                </span>
-              </label>
+                <input
+                  type="text"
+                  maxLength={7}
+                  value={options.color}
+                  onChange={(e) => {
+                    const val = e.target.value.toUpperCase();
+                    if (/^#?[0-9A-F]{0,6}$/.test(val)) {
+                      setOptions({
+                        ...options,
+                        color: val.startsWith('#') ? val : `#${val}`,
+                      });
+                    }
+                  }}
+                  placeholder="#EF4444"
+                  className="w-full text-xs font-mono font-semibold text-slate-700 uppercase bg-transparent outline-none"
+                />
+              </div>
             </div>
 
             <div>
               <div className="flex justify-between items-center text-xs mb-2">
-                <span className="font-medium text-slate-600">Jarak</span>
-                <span className="font-bold text-slate-800">{options.spacing}</span>
+                <span className="text-[16px] font-medium text-slate-600">Jarak</span>
+                <NumberInput
+                  value={options.spacing}
+                  min={20}
+                  max={250}
+                  onChange={(val) => setOptions({ ...options, spacing: val })}
+                />
               </div>
               <input
                 type="range"

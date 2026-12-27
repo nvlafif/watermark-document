@@ -49,3 +49,15 @@ input[type="range"].indigo-slider::-moz-range-thumb {
   box-shadow: 0 1px 4px rgba(79, 70, 229, 0.45);
   cursor: pointer;
 }
+
+/* Hilangkan panah bawaan input number di semua browser */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
