@@ -45,7 +45,7 @@ export default function App() {
   const previewContainerRef = useRef<HTMLDivElement | null>(null);
 
   const [options, setOptions] = useState<WatermarkOptions>({
-    text: 'VERIFIKASI - 27 DES 2026 - BUKAN UNTUK PINJOL',
+    text: '',
     fontSize: 36,
     angle: -30,
     opacity: 0.45,
@@ -304,8 +304,8 @@ export default function App() {
                     type="text"
                     value={options.text}
                     onChange={(e) => setOptions({ ...options, text: e.target.value })}
-                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:border-indigo-500 focus:ring-3 focus:ring-indigo-500/15 transition"
-                    placeholder="VERIFIKASI - 27 DES 2026 - BUKAN UNTUK PINJOL"
+                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 placeholder:text-slate-400 placeholder:transition-opacity placeholder:duration-150 hover:placeholder:opacity-0 focus:placeholder:opacity-0 focus:outline-none focus:border-indigo-500 focus:ring-3 focus:ring-indigo-500/15 transition"
+                    placeholder="Isi teks watermark disini"
                   />
                 </div>
 
