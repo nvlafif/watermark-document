@@ -533,14 +533,9 @@ export default function App() {
               >
                 {/* Preview Toolbar */}
                 <div className="flex items-center justify-between gap-2 border-b border-slate-200 pb-3.5">
-                  <div className="flex items-center gap-2 text-sm font-bold text-slate-800 min-w-0 flex-1">
+                  <div className="flex items-center gap-2 text-sm font-bold text-slate-800">
                     <ImageIcon className="w-4 h-4 text-indigo-600 shrink-0" />
-                    <span className="shrink-0">Preview</span>
-                    {pages.length > 0 && (
-                      <span className="text-xs font-medium text-slate-400 truncate">
-                        — {fileName}
-                      </span>
-                    )}
+                    <span>Preview</span>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-300 text-xs font-medium text-slate-700">
@@ -600,6 +595,13 @@ export default function App() {
                     </div>
                   )}
                 </div>
+
+                {/* File Name */}
+                {pages.length > 0 && (
+                  <p className="text-xs font-medium text-slate-500 text-center truncate px-2">
+                    {fileName}
+                  </p>
+                )}
 
                 {/* Multi-page PDF Navigation */}
                 {pages.length > 1 && (
