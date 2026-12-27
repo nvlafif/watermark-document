@@ -1,75 +1,40 @@
-# React + TypeScript + Vite
+# Watermark Document
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplikasi web **100% client-side & offline-first (PWA)** untuk menambahkan watermark pada dokumen penting dan privasi (seperti KTP, SIM, paspor, atau berkas PDF) langsung di browser pengguna—**tanpa mengunggah file ke server mana pun**.
 
-Currently, two official plugins are available:
+## Fitur Utama
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **100% Client-Side & Privasi Terjaga** — Seluruh proses pembacaan, pemberian watermark, hingga ekspor file dijalankan di memori browser (HTML5 Canvas API). File tidak pernah dikirim atau disimpan ke server.
+- **Metadata Otomatis Terhapus** — Saat gambar dirender ulang ke canvas, metadata EXIF asli (seperti lokasi GPS dan tipe perangkat) ikut terhapus.
+- **Dukungan Offline (PWA)** — Setelah dibuka sekali, aplikasi dapat di-install dan digunakan kembali **100% tanpa koneksi internet** berkat `vite-plugin-pwa`.
+- **Multi-Format Input & Output** — Mendukung input **JPG, PNG, dan PDF** (termasuk PDF multi-halaman) dengan opsi ekspor ke **PNG, JPG, atau PDF**.
+- **Kustomisasi Lengkap** — Atur teks watermark, ukuran font, kemiringan (derajat), transparansi (*opacity*), warna teks, serta jarak antar pola watermark secara *real-time*.
+- **Live Preview Interaktif** — Dilengkapi fitur **Drag & Drop**, navigasi halaman PDF, **Zoom (50%–150%)**, dan mode **Layar Penuh (Fullscreen)**.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend:** React, TypeScript, Vite, Tailwind CSS
+- **Typography & Icons:** Poppins (`@fontsource/poppins` — dibundel lokal agar tetap offline), Lucide React
+- **Pengolahan Dokumen:**
+  - HTML5 `<canvas>` API (pemberian watermark & render gambar)
+  - `pdfjs-dist` (membaca & merender halaman PDF secara lokal)
+  - `pdf-lib` (mengekspor dokumen kembali ke format PDF)
+- **Offline / PWA:** `vite-plugin-pwa` (Workbox precaching)
 
-## Expanding the ESLint configuration
+## Struktur Folder
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+```text
+watermark-document/
+├── public/
+│   ├── icon-192.png          # Ikon PWA 192x192
+│   └── icon-512.png          # Ikon PWA 512x512
+├── src/
+│   ├── utils/
+│   │   ├── drawWatermark.ts  # Logika gambar pola watermark diagonal (Canvas)
+│   │   └── pdfHelper.ts      # Pembaca input PDF & ekspor multi-halaman ke PDF
+│   ├── App.tsx               # UI utama, state, navigasi & kontrol watermark
+│   ├── index.css             # Konfigurasi Tailwind & custom slider
+│   └── main.tsx              # Entry point & import font Poppins lokal
+├── index.html
+├── package.json
+└── vite.config.ts            # Konfigurasi Vite, Tailwind & PWA offline
